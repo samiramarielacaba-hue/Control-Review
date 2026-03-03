@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Control Structures Review</title>
+</head>
+
+<body>
+
+    <h2>JavaScript Control Structures Review</h2>
+    <div id="output"></div>
+
+    <script>
+        let out = "";
+
+
+        let idAnswer = prompt("Are you wearing your school ID? (yes/no)").toLowerCase();
+
+        if (idAnswer === "yes") {
+            out += "Welcome to the event!<br><br>";
+        }
+
+
+        let student = prompt("Are you a student? (yes/no)").toLowerCase();
+        let senior = prompt("Are you a senior citizen? (yes/no)").toLowerCase();
+
+        if (student === "yes" || senior === "yes") {
+            out += "You get a discounted fare.<br><br>";
+        } else {
+            out += "You will pay the regular fare.<br><br>";
+        }
+
+
+        let score = Number(prompt("Enter your quiz score (0-100):"));
+
+        if (score < 0 || score > 100) {
+            out += "Invalid score<br><br>";
+        } else if (score >= 90) {
+            out += "Excellent<br><br>";
+        } else if (score >= 75) {
+            out += "Good job<br><br>";
+        } else if (score >= 60) {
+            out += "You passed<br><br>";
+        } else {
+            out += "You need to review<br><br>";
+        }
+
+
+
+    
+        let choice = prompt("Choose a promo (A, B, or C):").toUpperCase();
+
+        switch (choice) {
+            case "A":
+                out += "1GB for 1 day<br><br>";
+                break;
+
+            case "B":
+                out += "5GB for 7 days<br><br>";
+                break;
+
+            case "C":
+                out += "10GB for 30 days<br><br>";
+                break;
+
+            default:
+                out += "Invalid choice<br><br>";
+        }
+
+
+
+        let name = prompt("Enter your full name:").toLowerCase();
+        let vowelCount = 0;
+
+        for (let i = 0; i < name.length; i++) {
+            if (
+                name[i] === "a" ||
+                name[i] === "e" ||
+                name[i] === "i" ||
+                name[i] === "o" ||
+                name[i] === "u"
+            ) {
+                vowelCount++;
+            }
+        }
+
+        out += "Your name contains " + vowelCount + " vowels.<br><br>";
+
+
+
+
+        let username = prompt("Enter a username:");
+        let hasSpace = false;
+
+        for (let i = 0; i < username.length; i++) {
+            if (username[i] === " ") {
+                hasSpace = true;
+            }
+        }
+
+        if (hasSpace) {
+            out += "Username must not contain spaces.<br><br>";
+        } else if (username.length < 6) {
+            out += "Username must be at least 6 characters.<br><br>";
+        } else {
+            out += "Valid username.<br><br>";
+        }
+
+
+
+      
+        let correctPassword = "Grade9JS";
+        let attempts = 0;
+        let password;
+        let success = false;
+
+        while (attempts < 3) {
+            password = prompt("Enter password:");
+
+            if (password === correctPassword) {
+                success = true;
+                break;
+            }
+
+            attempts++;
+        }
+
+        if (success) {
+            out += "Login successful.<br><br>";
+        } else {
+            out += "Account locked.<br><br>";
+        }
+
+
+
+   
+        document.getElementById("output").innerHTML = out;
+
+    </script>
+
+</body>
+</html>
